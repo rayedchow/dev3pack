@@ -1,0 +1,11 @@
+silent_ideation/
+.env
+train/.venv/
+__pycache__/
+backend/target/
+.modelmon/
+web/.modelmon/
+backend/.modelmon/
+anchor/target/
+node_modules/
+web/.next/

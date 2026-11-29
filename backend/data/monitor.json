@@ -1,0 +1,38 @@
+{
+  "eventKinds": [
+    "opened",
+    "dispatched",
+    "submitted",
+    "graded",
+    "flagged",
+    "error",
+    "timeout",
+    "optimized",
+    "checkpoint",
+    "voucher",
+    "registered",
+    "verified",
+    "funded",
+    "attested",
+    "settled",
+    "evaluated",
+    "completed",
+    "rejected"
+  ],
+  "runStatuses": [
+    "Queued",
+    "Training",
+    "Paused",
+    "Evaluating",
+    "Ready to settle",
+    "Ready to evaluate",
+    "Completed",
+    "Failed",
+    "Stopped"
+  ],
+  "split": {
+    "leader": 0.7,
+    "contributors": 0.2,
+    "platform": 0.1
+  }
+}

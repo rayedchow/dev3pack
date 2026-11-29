@@ -1,0 +1,76 @@
+[package]
+name = "modelmon-backend"
+version = "0.1.0"
+edition = "2021"
+description = "Modélmon backend: x402 grading API, sealed grader, Gym logic and devnet clients for the Modélmon Solana program"
+default-run = "modelmon-server"
+
+[lib]
+name = "modelmon_backend"
+path = "src/lib.rs"
+
+[[bin]]
+name = "modelmon-server"
+path = "src/bin/server.rs"
+
+[[bin]]
+name = "setup-devnet"
+path = "src/bin/setup-devnet.rs"
+
+[[bin]]
+name = "trainer"
+path = "src/bin/trainer.rs"
+
+[[bin]]
+name = "open-channel"
+path = "src/bin/open-channel.rs"
+
+[[bin]]
+name = "demo-train"
+path = "src/bin/demo-train.rs"
+
+[[bin]]
+name = "eval-guard"
+path = "src/bin/eval-guard.rs"
+
+[dependencies]
+# The onchain program itself: account types, instruction builders and errors come straight from it.
+modelmon = { path = "../anchor/programs/modelmon", features = ["no-entrypoint"] }
+anchor-client = { version = "0.32.1", features = ["async"] }
+anchor-spl = { version = "0.32.1", features = ["token", "associated_token"] }
+solana-client = "2.3"
+solana-account-decoder = "2.3"
+solana-transaction-status-client-types = "2.3"
+litesvm = "0.7"
+axum = { version = "0.8", features = ["macros"] }
+tokio = { version = "1", features = ["full"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+futures = "0.3"
+tower-http = { version = "0.6", features = ["cors"] }
+serde = { version = "1", features = ["derive"] }
+# preserve_order: JSON objects keep insertion order, so responses and the
+# grader's signed digest serialize keys in the same order as the TS server did.
+serde_json = { version = "1", features = ["preserve_order"] }
+anyhow = "1"
+thiserror = "2"
+sha2 = "0.10"
+hex = "0.4"
+bs58 = "0.5"
+base64 = "0.22"
+rand = "0.8"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+crypto_box = { version = "0.9", features = ["std", "salsa20"] }
+xsalsa20poly1305 = "0.9"
+rusqlite = { version = "0.32", features = ["bundled"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+chrono = { version = "0.4", features = ["serde"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+regex = "1"
+unicode-normalization = "0.1"
+solana-system-interface = { version = "1", features = ["bincode"] }
+bincode = "1"
+
+[build-dependencies]
+# build.rs hashes the grader's own source into the dev-mode code fingerprint.
+sha2 = "0.10"
